@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天堂岛在线mv观看_天堂岛MV高清播放_天堂岛音乐视频</title>
+<meta name="description" content="天堂岛在线mv观看专区，提供天堂岛MV高清播放、歌词解读与幕后花絮，带你沉浸海岛浪漫画面，畅享无广告观看体验。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --primary:#0e7c86;
+  --primary-dark:#0a5a62;
+  --primary-light:#3fb1ba;
+  --accent:#f2a541;
+  --bg:#f5f8fa;
+  --surface:#ffffff;
+  --ink:#182b31;
+  --muted:#5c7079;
+  --line:#dde7ea;
+  --shadow:0 10px 30px rgba(14,60,70,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 顶部进度条 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:999}
+
+/* 头部 */
+header{
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.nav-wrap{max-width:1200px;margin:0 auto;padding:.7rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.05em;color:var(--primary-dark);display:flex;align-items:center;gap:.5rem}
+.logo::before{content:"♪";display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;font-size:1rem}
+nav ul{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+nav a{padding:.5rem .8rem;border-radius:999px;font-size:.95rem;color:var(--muted);transition:.25s}
+nav a:hover,nav a:focus-visible{background:rgba(14,124,134,.1);color:var(--primary-dark);outline:none}
+nav a.active{background:var(--primary);color:#fff}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line)}
+.burger span{display:block;width:20px;height:2px;margin:4px auto;background:var(--ink);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* 主视觉 */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#0a5a62 0%,#0e7c86 45%,#3fb1ba 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+  opacity:.28;mix-blend-mode:luminosity;
+}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:5rem 1.2rem 4.5rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;font-weight:800;letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:#ffd58a}
+.hero p{margin-top:1.1rem;max-width:38rem;color:rgba(255,255,255,.9);font-size:1.02rem}
+.hero-actions{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;border:2px solid transparent}
+.btn-primary{background:var(--accent);color:#2a1a00}
+.btn-primary:hover,.btn-primary:focus-visible{background:#ffb954;transform:translateY(-2px);box-shadow:0 10px 22px rgba(242,165,65,.45);outline:none}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.15);transform:translateY(-2px);outline:none}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#ffd58a}
+.hero-stats div span{font-size:.82rem;color:rgba(255,255,255,.78)}
+
+/* 播放卡片 */
+.player-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:1rem;backdrop-filter:blur(8px)}
+.player-screen{
+  aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;
+  background:linear-gradient(140deg,#083a40,#0e7c86);
+  display:grid;place-items:center;
+}
+.player-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.play-btn{
+  position:relative;z-index:2;width:66px;height:66px;border-radius:50%;
+  background:rgba(255,255,255,.92);color:var(--primary-dark);display:grid;place-items:center;
+  font-size:1.4rem;transition:.25s;box-shadow:0 8px 26px rgba(0,0,0,.35)
+}
+.play-btn:hover,.play-btn:focus-visible{transform:scale(1.08);outline:none;background:#fff}
+.player-meta{margin-top:.9rem;font-size:.88rem;color:rgba(255,255,255,.86);display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+
+/* 通用区块 */
+section{padding:4rem 1.2rem}
+.container{max-width:1200px;margin:0 auto}
+.sec-head{text-align:center;max-width:46rem;margin:0 auto 2.4rem}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);font-weight:800;color:var(--primary-dark);letter-spacing:.02em}
+.sec-head h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin:.8rem auto 0;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.sec-head p{margin-top:.9rem;color:var(--muted);font-size:.96rem}
+
+/* 关于 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.about-grid figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.about-grid figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:.9rem 1.1rem;font-size:.82rem;color:#fff;
+  background:linear-gradient(transparent,rgba(6,40,46,.82))}
+.about-text h3{font-size:1.15rem;margin-bottom:.7rem;color:var(--primary-dark)}
+.about-text p{color:var(--muted);margin-bottom:1rem;font-size:.96rem}
+.tag-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+.tag{padding:.35rem .85rem;border-radius:999px;background:rgba(14,124,134,.1);color:var(--primary-dark);font-size:.82rem;font-weight:600}
+
+/* 亮点 */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.feature{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;transition:.3s;position:relative;overflow:hidden
+}
+.feature::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--primary);transition:.35s}
+.feature:hover,.feature:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(14,124,134,.35)}
+.feature:hover::before{width:100%}
+.feature .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;
+  background:linear-gradient(135deg,rgba(14,124,134,.14),rgba(63,177,186,.22));color:var(--primary-dark);margin-bottom:.9rem}
+.feature h3{font-size:1.05rem;margin-bottom:.5rem}
+.feature p{font-size:.9rem;color:var(--muted)}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2rem}
+.chip{padding:.5rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.88rem;color:var(--muted);transition:.25s}
+.chip:hover,.chip:focus-visible{border-color:var(--primary);color:var(--primary-dark);outline:none}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(14,124,134,.3)}
+.search-box{max-width:420px;margin:0 auto 2rem;position:relative}
+.search-box input{
+  width:100%;padding:.85rem 1.1rem .85rem 2.8rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.95rem;background:#fff;transition:.25s;color:var(--ink)
+}
+.search-box input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(14,124,134,.14)}
+.search-box::before{content:"🔍";position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:.95rem;opacity:.6}
+.empty-tip{text-align:center;color:var(--muted);font-size:.9rem;padding:1.5rem 0;display:none}
+
+/* 内容卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem}
+.card{
+  background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:.3s;position:relative
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a5a62}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover .card-media img{transform:scale(1.07)}
+.card-badge{position:absolute;top:.8rem;left:.8rem;background:rgba(10,90,98,.88);color:#fff;font-size:.75rem;padding:.25rem .7rem;border-radius:999px;letter-spacing:.03em}
+.card-body{padding:1.25rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.05rem;line-height:1.5;margin-bottom:.55rem}
+.card-body p{font-size:.88rem;color:var(--muted);flex:1}
+.card-meta{margin-top:1rem;padding-top:.85rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+.actions{display:flex;gap:.4rem;align-items:center}
+.act{padding:.3rem .55rem;border-radius:8px;font-size:.8rem;color:var(--muted);display:inline-flex;align-items:center;gap:.25rem;transition:.2s}
+.act:hover,.act:focus-visible{background:rgba(14,124,134,.1);color:var(--primary-dark);outline:none}
+.act.liked{color:#d9534f;background:rgba(217,83,79,.1)}
+.act.saved{color:var(--accent);background:rgba(242,165,65,.15)}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{width:100%;text-align:left;padding:1.05rem 1.2rem;font-weight:600;font-size:.98rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:.2s}
+.faq-q:hover{background:rgba(14,124,134,.05)}
+.faq-q .plus{color:var(--primary);font-size:1.2rem;transition:.3s;flex-shrink:0}
+.faq-item.open .faq-q{color:var(--primary-dark)}
+.faq-item.open .plus{transform:rotate(135deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted);font-size:.9rem}
+.faq-a p{padding:0 1.2rem 1.1rem}
+
+/* 评价 */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;transition:.3s}
+.review:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.review p{font-size:.92rem;color:var(--muted);font-style:italic}
+.review footer{margin-top:1rem;display:flex;align-items:center;gap:.7rem}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--primary-light)}
+.review footer strong{font-size:.9rem;display:block}
+.review footer span{font-size:.76rem;color:var(--muted)}
+.stars{color:var(--accent);font-size:.85rem;letter-spacing:.1em;margin-bottom:.6rem}
+
+/* 订阅/投稿 */
+.cta{background:linear-gradient(120deg,#0a5a62,#0e7c86 60%,#3fb1ba);color:#fff;border-radius:24px;padding:3rem 1.6rem;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.08);right:-100px;top:-120px}
+.cta h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin-bottom:.7rem;position:relative}
+.cta p{color:rgba(255,255,255,.88);max-width:36rem;margin:0 auto 1.6rem;font-size:.95rem;position:relative}
+.cta-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* 页脚 */
+footer.site{background:#0d2b31;color:#a9c3c8;padding:3rem 1.2rem 1.6rem}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.footer-grid h4{color:#fff;font-size:.98rem;margin-bottom:.9rem}
+.footer-grid p,.footer-grid li{font-size:.85rem;line-height:2}
+.footer-grid a:hover{color:#ffd58a}
+.footer-bottom{max-width:1200px;margin:2.2rem auto 0;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* 回到顶部 + toast */
+#to-top{position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:1.1rem;box-shadow:0 8px 22px rgba(14,124,134,.4);opacity:0;visibility:hidden;transition:.3s;z-index:90}
+#to-top.show{opacity:1;visibility:visible}
+#to-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+#toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:rgba(13,43,49,.94);color:#fff;padding:.7rem 1.4rem;border-radius:999px;font-size:.86rem;opacity:0;visibility:hidden;transition:.3s;z-index:200}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* 弹窗 */
+.modal{position:fixed;inset:0;background:rgba(8,32,38,.55);display:grid;place-items:center;padding:1.2rem;opacity:0;visibility:hidden;transition:.25s;z-index:300}
+.modal.show{opacity:1;visibility:visible}
+.modal-panel{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:1.8rem;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(14px);transition:.3s}
+.modal.show .modal-panel{transform:translateY(0)}
+.modal-panel h3{color:var(--primary-dark);font-size:1.15rem;margin-bottom:.6rem}
+.modal-panel p{font-size:.9rem;color:var(--muted);margin-bottom:1.1rem}
+.modal-panel label{display:block;font-size:.85rem;margin-bottom:.4rem;color:var(--ink)}
+.modal-panel input,.modal-panel textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:.9rem;margin-bottom:.9rem;font-family:inherit}
+.modal-panel input:focus,.modal-panel textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(14,124,134,.13)}
+.modal-btns{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.4rem}
+.btn-sm{padding:.6rem 1.2rem;border-radius:10px;font-size:.88rem;font-weight:600;transition:.2s}
+.btn-sm.solid{background:var(--primary);color:#fff}
+.btn-sm.solid:hover{background:var(--primary-dark)}
+.btn-sm.plain{border:1px solid var(--line);color:var(--muted)}
+.btn-sm.plain:hover{border-color:var(--primary);color:var(--primary-dark)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3.5rem 1.2rem}
+  .about-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  html{font-size:15px}
+  .burger{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .35s ease}
+  nav.open{max-height:420px}
+  nav ul{flex-direction:column;align-items:stretch;padding:.6rem 1.2rem 1rem;gap:.2rem}
+  nav a{display:block;padding:.7rem .9rem;border-radius:10px}
+  section{padding:2.8rem 1.1rem}
+  .hero-stats{gap:1.1rem}
+  .hero-stats div strong{font-size:1.25rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:0}
+}
+@media (max-width:420px){
+  .logo{font-size:1.1rem}
+  .btn{padding:.7rem 1.1rem;font-size:.88rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#top" class="logo" aria-label="天堂岛在线mv观看 首页">天堂岛在线mv观看</a>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#about" class="nav-link">关于MV</a></li>
+        <li><a href="#highlights" class="nav-link">观看亮点</a></li>
+        <li><a href="#episodes" class="nav-link">MV合集</a></li>
+        <li><a href="#faq" class="nav-link">常见问题</a></li>
+        <li><a href="#reviews" class="nav-link">听众评价</a></li>
+        <li><a href="#join" class="nav-link">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <h1 id="hero-title">天堂岛在线mv观看，<em>把海岛浪漫搬进屏幕</em></h1>
+        <p>从椰林海风到日落帆影，天堂岛在线mv观看为你呈现高清音乐视频与完整幕后故事。支持多终端流畅播放，画面细腻、音轨清晰，随时打开就能进入一场关于海岛与旋律的旅行。</p>
+        <div class="hero-actions">
+          <a href="#episodes" class="btn btn-primary">▶ 立即观看 MV</a>
+          <a href="#about" class="btn btn-ghost">了解企划背景</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>120+</strong><span>已上线音乐视频</span></div>
+          <div><strong>4K</strong><span>高清画质版本</span></div>
+          <div><strong>860万</strong><span>累计观看人次</span></div>
+        </div>
+      </div>
+      <div class="player-card">
+        <div class="player-screen">
+          <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=900&q=60" alt="天堂岛在线mv观看主视觉：海面上的白色帆船与日落光晕">
+          <button class="play-btn" id="playBtn" aria-label="播放天堂岛主题 MV 预告">▶</button>
+        </div>
+        <div class="player-meta">
+          <span>天堂岛 · 主题MV《潮汐来信》</span>
+          <span>04:32 / 4K HDR</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="about-title">关于天堂岛音乐影像企划</h2>
+        <p>以海岛为舞台，把旋律、光影与人物情绪编织成一段段可反复观看的影像记录。</p>
+      </div>
+      <div class="about-grid">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=60" alt="天堂岛MV拍摄现场：摄影组在海岸礁石旁架设轨道与灯光设备">
+          <figcaption>拍摄现场 · 清晨五点三十分的海岸线，第一缕光落在礁石上</figcaption>
+        </figure>
+        <div class="about-text">
+          <h3>不止是一支MV，更是一段海岛记忆</h3>
+          <p>天堂岛在线mv观看专区收录了以海岛生活为灵感的原创音乐视频。从选曲、脚本到实景拍摄，每一支作品都围绕「海风、日落、远行与重逢」展开，用镜头记录光线的变化，也记录演唱者在自然场景中的真实状态。</p>
+          <p>整个企划自2024年启动，团队成员往返于多个岛屿取景，累计拍摄超过三百小时素材。我们坚持全程实景拍摄，减少后期合成，让画面保留海水的层次与空气的通透感，也让天堂岛在线mv观看的体验更接近真实的海边日常。</p>
+          <p>无论你是音乐爱好者、旅行内容创作者，还是想在忙碌间隙寻找片刻松弛的普通观众，这里都有适合你的那一支天堂岛影像。</p>
+          <div class="tag-row">
+            <span class="tag">实景拍摄</span>
+            <span class="tag">海岛民谣</span>
+            <span class="tag">4K 画质</span>
+            <span class="tag">幕后花絮</span>
+            <span class="tag">歌词解读</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights" aria-labelledby="hl-title" style="background:var(--surface)">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="hl-title">观看亮点</h2>
+        <p>从画质、音轨到交互体验，天堂岛在线mv观看把「看」这件事做得更舒服。</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🎬</div>
+          <h3>多档画质自适应</h3>
+          <p>根据网络状况自动切换清晰度，弱网环境下依然保持连续播放，不影响天堂岛在线mv观看的沉浸感。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🎧</div>
+          <h3>双音轨与立体声</h3>
+          <p>提供原声版与伴奏版双音轨切换，人声位置清晰居中，适合跟唱练习与现场氛围重温。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">📖</div>
+          <h3>同步歌词与注释</h3>
+          <p>歌词随画面逐句浮现，关键意象配有简短注释，帮助观众理解每支MV背后的海岛叙事。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🎞️</div>
+          <h3>幕后花絮随片附送</h3>
+          <p>每支MV末尾附有拍摄花絮彩蛋，记录团队在潮汐、风向与光线之间的取舍过程。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">📱</div>
+          <h3>全终端适配</h3>
+          <p>手机、平板与桌面端均采用响应式布局，横竖屏自动排版，随时继续上次的观看进度。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">⭐</div>
+          <h3>收藏与点赞同步</h3>
+          <p>喜欢的作品可一键收藏与点赞，偏好数据保存在本地，方便下次快速找到想看的内容。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EPISODES -->
+  <section id="episodes" aria-labelledby="ep-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="ep-title">天堂岛 MV 精选合集</h2>
+        <p>按主题筛选，或直接输入关键词查找你想看的那一支天堂岛在线mv观看作品。</p>
+      </div>
+
+      <div class="search-box">
+        <label for="searchInput" class="sr-only">搜索天堂岛 MV</label>
+        <input type="search" id="searchInput" placeholder="搜索标题、主题或情绪关键词…">
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="MV 主题筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="民谣">海岛民谣</button>
+        <button class="chip" data-filter="日落">日落氛围</button>
+        <button class="chip" data-filter="冲浪">冲浪运动</button>
+        <button class="chip" data-filter="花絮">幕后花絮</button>
+      </div>
+
+      <div class="cards" id="cards">
+        <article class="card" data-cat="民谣" data-keywords="潮汐 来信 民谣 海岛 吉他">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=800&q=60" alt="天堂岛在线mv观看作品《潮汐来信》：木质码头上抱着吉他演唱的歌手">
+            <span class="card-badge">海岛民谣</span>
+          </div>
+          <div class="card-body">
+            <h3>《潮汐来信》｜吉他与木码头</h3>
+            <p>以一把木吉他开场的治愈系作品，镜头沿着木码头缓缓后退，留下歌声与海浪的对话。副歌部分的逆光剪影是本作最受欢迎的画面。</p>
+            <div class="card-meta">
+              <span>时长 04:32</span>
+              <div class="actions">
+                <button class="act like" aria-label="点赞《潮汐来信》">♥ <span class="num">1286</span></button>
+                <button class="act save" aria-label="收藏《潮汐来信》">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="日落" data-keywords="落日 渡口 黄昏 氛围 钢琴">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=60" alt="天堂岛在线mv观看作品《落日渡口》剧照：金色海面与驶向远方的渡船">
+            <span class="card-badge">日落氛围</span>
+          </div>
+          <div class="card-body">
+            <h3>《落日渡口》｜金色时刻的告别</h3>
+            <p>钢琴与弦乐构建的离别主题，全程拍摄于黄昏黄金时段。海面被夕阳染成暖橘色，渡船的汽笛声被保留为段落间的自然过渡。</p>
+            <div class="card-meta">
+              <span>时长 05:08</span>
+              <div class="actions">
+                <button class="act like" aria-label="点赞《落日渡口》">♥ <span class="num">2043</span></button>
+                <button class="act save" aria-label="收藏《落日渡口》">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="冲浪" data-keywords="冲浪 少年 浪花 运动 夏日">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=800&q=60" alt="天堂岛在线mv观看作品《浪尖少年》：冲浪者在蓝色浪墙前腾跃">
+            <span class="card-badge">冲浪运动</span>
+          </div>
+          <div class="card-body">
+            <h3>《浪尖少年》｜速度与浪花</h3>
+            <p>节奏明快的电子摇滚，跟随三位冲浪者的清晨训练展开。水下摄影与高速镜头的交替使用，呈现浪花翻滚的瞬间细节。</p>
+            <div class="card-meta">
+              <span>时长 03:47</span>
+              <div class="actions">
+                <button class="act like" aria-label="点赞《浪尖少年》">♥ <span class="num">1580</span></button>
+                <button class="act save" aria-label="收藏《浪尖少年》">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="花絮" data-keywords="拍摄 花絮 团队 幕后 灯架">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=60" alt="天堂岛MV幕后花絮：摄制组在海边调节灯架与反光板">
+            <span class="card-badge">幕后花絮</span>
+          </div>
+          <div class="card-body">
+            <h3>《光与盐》｜拍摄现场全记录</h3>
+            <p>记录一支MV从勘景到杀青的完整过程。海风导致的反光板偏移、潮水意外上涨的补拍，以及团队在凌晨集合的日常片段都被收入其中。</p>
+            <div class="card-meta">
+              <span>时长 08:15</span>
+              <div class="actions">
+                <button class="act like" aria-label="点赞《光与盐》">♥ <span class="num">923</span></button>
+                <button class="act save" aria-label="收藏《光与盐》">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="民谣" data-keywords="灯塔 夜航 民谣 女声 星海">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=800&q=60" alt="天堂岛在线mv观看作品《灯塔夜航》剧照：夜色中亮起暖光的灯塔与星空">
+            <span class="card-badge">海岛民谣</span>
+          </div>
+          <div class="card-body">
+            <h3>《灯塔夜航》｜星与远方的回声</h3>
+            <p>女声民谣搭配延时星空，讲述守塔人一夜未眠的心事。灯塔旋转的光柱成为整支作品的节奏刻度，尾声长达四十秒无歌词纯器乐段落。</p>
+            <div class="card-meta">
+              <span>时长 05:41</span>
+              <div class="actions">
+                <button class="act like" aria-label="点赞《灯塔夜航》">♥ <span class="num">1764</span></button>
+                <button class="act save" aria-label="收藏《灯塔夜航》">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="日落" data-keywords="潮退 沙滩 黄昏 慢摇 情侣">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=60" alt="天堂岛在线mv观看作品《退潮时分》：退潮后的湿沙滩倒映着晚霞与两个人影">
+            <span class="card-badge">日落氛围</span>
+          </div>
+          <div class="card-body">
+            <h3>《退潮时分》｜两个人的海岸线</h3>
+            <p>慢摇节奏下的双人叙事，镜头只拍脚步与倒影。退潮后的湿沙像镜子一样倒映天空，成为观众留言中提到最多的画面。</p>
+            <div class="card-meta">
+              <span>时长 04:10</span>
+              <div class="actions">
+                <button class="act like" aria-label="点赞《退潮时分》">♥ <span class="num">2488</span></button>
+                <button class="act save" aria-label="收藏《退潮时分》">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的天堂岛 MV，试试「日落」「民谣」或「冲浪」等关键词。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="background:var(--surface)">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="faq-title">天堂岛在线mv观看常见问题</h2>
+        <p>关于播放方式、清晰度、收藏同步与内容更新，这里集中回答你关心的问题。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">天堂岛在线mv观看需要注册账号吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>不需要注册即可直接浏览和播放全部公开内容。注册后可以获得收藏列表云端同步、观看进度记忆以及新作上线提醒等额外功能。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么播放时会自动切换清晰度？<span class="plus">+</span></button>
+          <div class="faq-a"><p>播放器会根据当前网络带宽自动选择合适的码率，以确保画面与声音连续。你也可以在播放器中手动锁定 720P、1080P 或 4K 版本。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏和点赞的数据保存在哪里？<span class="plus">+</span></button>
+          <div class="faq-a"><p>未登录状态下，收藏与点赞记录保存在当前设备的浏览器本地存储中，更换设备后不会自动同步；登录账号后数据将绑定至账户。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">MV 的更新频率是怎样的？<span class="plus">+</span></button>
+          <div class="faq-a"><p>常规更新周期为每两周上线一支完整作品，重大节日或季风拍摄档期会额外推出特别篇与花絮合集，具体排期待定于每月月初公布。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以在移动网络下观看高清版本吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>可以。移动网络下默认使用 720P 以减少流量消耗，建议在 Wi-Fi 环境下选择 1080P 及以上版本，以获得更细腻的海面与天空层次。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何参与天堂岛 MV 的投稿？<span class="plus">+</span></button>
+          <div class="faq-a"><p>点击页面底部的「投稿入口」按钮即可提交作品信息。我们欢迎原创音乐人、摄影团队与海岛旅拍创作者投递成片或拍摄素材，审核周期约为十个工作日。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" aria-labelledby="review-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="review-title">听众与观众评价</h2>
+        <p>来自真实观看者的反馈，记录他们与天堂岛在线mv观看相遇的瞬间。</p>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p>“《潮汐来信》循环了一整晚。木码头那段后退镜头特别有呼吸感，看着看着就想起去年夏天的海边小店。”</p>
+          <footer>
+            <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=60" alt="听众林夏的头像">
+            <div><strong>林夏</strong><span>独立音乐听众 · 杭州</span></div>
+          </footer>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p>“画质在同类型内容里算很扎实的，海浪的细节没被压糊。花絮里能看到团队怎么等光，这点很打动人。”</p>
+          <footer>
+            <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=60" alt="摄影师陈默的头像">
+            <div><strong>陈默</strong><span>自由摄影师 · 厦门</span></div>
+          </footer>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="四星评价">★★★★☆</div>
+          <p>“《浪尖少年》节奏太爽了，水下镜头那几秒反复看了三遍。希望以后能多出点运动向的作品。”</p>
+          <footer>
+            <img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=60" alt="冲浪爱好者阿哲的头像">
+            <div><strong>阿哲</strong><span>冲浪爱好者 · 三亚</span></div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="container">
+      <div class="cta">
+        <h2 id="join-title">把你的海岛故事，做成下一支 MV</h2>
+        <p>无论是一段原创旋律、一组海边影像，还是一次没有计划的旅行记录，都欢迎投递给天堂岛影像企划。我们期待与你一起，把天堂岛在线mv观看的清单继续延长。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="openSubmit">✉ 投稿入口</button>
+          <button class="btn btn-ghost" id="openContact">💬 联系企划团队</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="footer-grid">
+    <div>
+      <h4>天堂岛在线mv观看</h4>
+      <p>专注海岛主题音乐影像的收录与展示，以实景拍摄记录海风、日落与旋律的交汇时刻，为观众提供清晰、舒适、可反复观看的影像体验。</p>
+    </div>
+    <div>
+      <h4>内容导航</h4>
+      <ul>
+        <li><a href="#about">关于MV企划</a></li>
+        <li><a href="#episodes">MV精选合集</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#reviews">听众评价</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>热门主题</h4>
+      <ul>
+        <li><a href="#episodes">海岛民谣 MV</a></li>
+        <li><a href="#episodes">日落氛围音乐视频</a></li>
+        <li><a href="#episodes">冲浪运动影像</a></li>
+        <li><a href="#episodes">幕后拍摄花絮</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>参与合作</h4>
+      <ul>
+        <li><a href="#join">作品投稿入口</a></li>
+        <li><a href="#join">拍摄团队合作</a></li>
+        <li><a href="#faq">更新排期说明</a></li>
+        <li><a href="#top">回到页面顶部</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 天堂岛在线mv观看 · 海岛音乐影像企划</span>
+    <span>内容为原创企划展示，欢迎正常观看与分享</span>
+  </div>
+</footer>
+
+<button id="to-top" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿弹窗 -->
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal-panel">
+    <h3 id="submitTitle">作品投稿入口</h3>
+    <p>填写基本信息后提交，企划团队将在十个工作日内通过邮箱与你联系。</p>
+    <label for="subName">投稿人 / 团队名称</label>
+    <input type="text" id="subName" placeholder="例如：潮汐工作室">
+    <label for="subTitle">作品名称</label>
+    <input type="text" id="subTitle" placeholder="例如：海风与第七次日落">
+    <label for="subDesc">作品简介</label>
+    <textarea id="subDesc" rows="3" placeholder="简单描述作品主题、拍摄地点与时长"></textarea>
+    <div class="modal-btns">
+      <button class="btn-sm plain" data-close="submitModal">取消</button>
+      <button class="btn-sm solid" id="submitDone">提交投稿</button>
+    </div>
+  </div>
+</div>
+
+<!-- 联系弹窗 -->
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal-panel">
+    <h3 id="contactTitle">联系企划团队</h3>
+    <p>合作洽谈、版权咨询或拍摄场地推荐，都可以通过以下方式与我们取得联系。</p>
+    <p style="margin-bottom:.5rem"><strong>邮箱：</strong>hello@paradise-mv.example</p>
+    <p style="margin-bottom:.5rem"><strong>工作时间：</strong>周一至周五 10:00–18:00</p>
+    <p>如需引用页面内容，请注明来源「天堂岛在线mv观看」。</p>
+    <div class="modal-btns">
+      <button class="btn-sm solid" data-close="contactModal">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "天堂岛在线mv观看",
+  "url": "https://www.paradise-mv.example/",
+  "inLanguage": "zh-CN",
+  "description": "天堂岛在线mv观看专区，提供天堂岛MV高清播放、歌词解读与幕后花絮，带你沉浸海岛浪漫画面。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "天堂岛音乐影像企划",
+    "brand": "天堂岛在线mv观看"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.paradise-mv.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 提示条 */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 滚动进度 + 回到顶部 + 导航高亮 */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('to-top');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var cur = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = cur + '%';
+    if(h.scrollTop > 480){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+
+    var pos = window.scrollY + 140;
+    var idx = -1;
+    sections.forEach(function(s, i){ if(s && s.offsetTop <= pos){ idx = i; } });
+    links.forEach(function(a, i){
+      if(i === idx){ a.classList.add('active'); } else { a.classList.remove('active'); }
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 播放按钮 */
+  var playBtn = document.getElementById('playBtn');
+  playBtn.addEventListener('click', function(){
+    showToast('天堂岛 MV《潮汐来信》正在加载，请稍候…');
+  });
+
+  /* 筛选与搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat') || '';
+      var kws = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent;
+      var matchCat = (currentFilter === 'all') || (cat === currentFilter);
+      var matchTxt = !q || kws.toLowerCase().indexOf(q) !== -1;
+      var show = matchCat && matchTxt;
+      card.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 & 收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? (n + 1) : Math.max(0, n - 1);
+      showToast(liked ? '已点赞，感谢你的喜欢' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.innerHTML = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，可在个人列表中查看' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 'px') : '0px';
+    });
+  });
+
+  /* 弹窗 */
+  var submitModal = document.getElementById('submitModal');
+  var contactModal = document.getElementById('contactModal');
+  function openModal(m){ m.classList.add('show'); }
+  function closeModal(m){ m.classList.remove('show'); }
+  document.getElementById('openSubmit').addEventListener('click', function(){ openModal(submitModal); });
+  document.getElementById('openContact').addEventListener('click', function(){ openModal(contactModal); });
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-close');
+      closeModal(document.getElementById(id));
+    });
+  });
+  [submitModal, contactModal].forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target === m){ closeModal(m); } });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeModal(submitModal);
+      closeModal(contactModal);
+    }
+  });
+  document.getElementById('submitDone').addEventListener('click', function(){
+    var name = document.getElementById('subName').value.trim();
+    var title = document.getElementById('subTitle').value.trim();
+    if(!name || !title){
+      showToast('请先填写投稿人名称与作品名称');
+      return;
+    }
+    closeModal(submitModal);
+    showToast('投稿已提交，我们会尽快与你联系');
+    document.getElementById('subName').value = '';
+    document.getElementById('subTitle').value = '';
+    document.getElementById('subDesc').value = '';
+  });
+
+})();
+</script>
+</body>
+</html>
